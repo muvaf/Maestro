@@ -29,7 +29,8 @@ enum Route: String, CaseIterable {
 struct XCTestHTTPServer {
     func start() async throws {
         let port = ProcessInfo.processInfo.environment["PORT"]?.toUInt16()
-        let server = HTTPServer(address: try .inet(ip4: "127.0.0.1", port: port ?? 22087), timeout: 100)
+        let listenIP = ProcessInfo.processInfo.environment["LISTEN_IP"] ?? "127.0.0.1"
+        let server = HTTPServer(address: try .inet(ip4: listenIP, port: port ?? 22087), timeout: 100)
         
         for route in Route.allCases {
             let handler = await RouteHandlerFactory.createRouteHandler(route: route)
